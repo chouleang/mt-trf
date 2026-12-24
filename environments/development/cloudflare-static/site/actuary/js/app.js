@@ -1,0 +1,8 @@
+const menuButton=document.querySelector('[data-menu-toggle]'),navLinks=document.querySelector('.navlinks');
+if(menuButton&&navLinks){menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('mobile-open');menuButton.setAttribute('aria-expanded',String(open))});navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('mobile-open');menuButton.setAttribute('aria-expanded','false')}))}
+const year=document.querySelector('[data-current-year]');if(year)year.textContent=new Date().getFullYear();
+document.documentElement.classList.add('js-reveal');const reveal=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver((entries,obs)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target)}}),{threshold:.08});reveal.forEach(el=>io.observe(el))}else reveal.forEach(el=>el.classList.add('is-visible'));
+const modal=document.getElementById('certModal'),modalImg=document.getElementById('modalImage'),modalTitle=document.getElementById('modalTitle');
+function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');modalImg.src=''}
+document.querySelectorAll('.certCard').forEach(card=>card.addEventListener('click',()=>{modalImg.src=card.dataset.cert;modalImg.alt=card.dataset.title+' certificate';modalTitle.textContent=card.dataset.title+' / CERTIFICATE';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open')}));
+modal?.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeModal));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});

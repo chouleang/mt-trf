@@ -1,0 +1,10 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mengleang-portfolio:latest
+    container_name: mengleang-portfolio
+    ports:
+      - "0.0.0.0:9112:8080"
+    restart: unless-stopped

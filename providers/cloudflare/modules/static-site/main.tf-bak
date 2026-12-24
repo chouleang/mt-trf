@@ -1,0 +1,44 @@
+module "worker" {
+  source  = "terraform-cloudflare-modules/workers/cloudflare"
+  version = "1.0.0"
+
+  account_id = var.account_id
+  name       = var.script_name
+
+  create_worker     = true
+  create_version    = true
+  create_deployment = true
+
+  script = {
+    compatibility_date = "2026-12-21"
+    main_module        = basename(var.worker_file)
+
+    modules = [{
+      name           = basename(var.worker_file)
+      content_type   = "application/javascript+module"
+      content_file   = var.worker_file
+    }]
+
+    assets = {
+      directory = var.content_directory
+
+      config = {
+        not_found_handling = "404-page"
+      }
+    }
+  }
+
+  worker = {
+    subdomain = {
+      enabled          = true
+      previews_enabled = false
+    }
+  }
+
+  domains = {
+    primary = {
+      hostname  = var.domain
+      zone_name = var.zone_name
+    }
+  }
+}
